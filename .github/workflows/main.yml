@@ -17,6 +17,10 @@ jobs:
         with:
           channel: stable
 
+      - name: Generate Android and Windows project files
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter create --platforms=android,windows --project-name catss_fnf_mod_finder .
+
       - name: Install dependencies
         working-directory: CatssFNFModFinder-CloudBuild
         run: flutter pub get
@@ -40,8 +44,9 @@ jobs:
         with:
           channel: stable
 
-      - name: Enable Windows
-        run: flutter config --enable-windows-desktop
+      - name: Generate project files
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter create --platforms=android,windows --project-name catss_fnf_mod_finder .
 
       - name: Install dependencies
         working-directory: CatssFNFModFinder-CloudBuild
@@ -58,3 +63,4 @@ jobs:
         with:
           name: Catss-FNF-Windows-x64
           path: Catss-FNF-Windows.zip
+
