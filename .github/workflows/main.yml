@@ -1,0 +1,60 @@
+
+name: Build Catss FNF Mod Finder
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Install dependencies
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter pub get
+
+      - name: Build APK
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter build apk --release
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Catss-FNF-Android-APK
+          path: CatssFNFModFinder-CloudBuild/build/app/outputs/flutter-apk/app-release.apk
+
+  windows:
+    name: Windows 10/11 x64
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: Enable Windows
+        run: flutter config --enable-windows-desktop
+
+      - name: Install dependencies
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter pub get
+
+      - name: Build Windows
+        working-directory: CatssFNFModFinder-CloudBuild
+        run: flutter build windows --release
+
+      - name: Package Windows
+        run: Compress-Archive -Path "CatssFNFModFinder-CloudBuild/build/windows/x64/runner/Release/*" -DestinationPath "Catss-FNF-Windows.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Catss-FNF-Windows-x64
+          path: Catss-FNF-Windows.zip
