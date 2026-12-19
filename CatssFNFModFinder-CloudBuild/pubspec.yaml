@@ -1,7 +1,7 @@
 name: catss_fnf_mod_finder
 description: Catss FNF Mod Finder - cross-platform FNF mod discovery app.
 publish_to: 'none'
-version: 0.1.0+1
+version: 0.2.0+2
 
 environment:
   sdk: '>=3.3.0 <4.0.0'
@@ -10,6 +10,9 @@ dependencies:
   flutter:
     sdk: flutter
   url_launcher: ^6.3.1
+  http: ^1.2.2
+  html: ^0.15.5
+  path_provider: ^2.1.5
 
 dev_dependencies:
   flutter_test:

@@ -1,37 +1,29 @@
-# Catss FNF Mod Finder
+# Catss FNF Mod Finder 0.2
 
-Starter project for Windows 10/11 (64-bit) and Android.
+Cross-platform Flutter app for discovering Friday Night Funkin' mods.
 
-## Requirements
-- Flutter stable SDK
-- Android toolchain for APK builds
-- Visual Studio with the "Desktop development with C++" workload for Windows builds
+## What's new
+- Live search connectors for GameBanana, GitHub, itch.io, and a best-effort public Game Jolt web search.
+- Results show the originating platform and open the original listing.
+- Direct download when a direct archive URL is available (GameBanana file endpoint or GitHub repository ZIP).
+- Downloads are saved in the app's documents directory under `CatssDownloads`.
+- Green NovaFlare-inspired interface, responsive layout, favorites, source filters, loading and empty states.
 
-## Run
-```bash
-flutter pub get
-flutter run
-```
+## Important source limitations
+- GameBanana uses its public API v11. Search results and downloadable files depend on what the API exposes for each mod.
+- GitHub uses the public repository search API. GitHub search has rate limits for unauthenticated requests.
+- itch.io results are read from its public search page; its documented API is primarily for account-owned games and does not provide a general public catalogue search endpoint.
+- Game Jolt's documented Game API does not provide a public catalogue search endpoint, so the app uses a best-effort public web-search connector. It may return no results if the site or search engine changes its markup or blocks requests.
+- itch.io and Game Jolt downloads normally need to be completed on the original project page; the app does not bypass creator restrictions, login requirements, or platform protections.
+- Not every item hosted on these sites is an FNF mod. Check the listing details before downloading.
 
 ## Build
 ```bash
+flutter pub get
+flutter run
 flutter build apk --release
 flutter build windows --release
 ```
 
-## Current status
-This is the first functional UI prototype. It includes responsive navigation, search, category filters, favorites, and a mod details dialog. The displayed mods are sample entries; live GameBanana/Game Jolt/itch.io/GitHub search and in-app downloads are the next development stage. Source-specific API access and download permissions will be respected.
-
-## Build both platforms in GitHub (no Flutter installation on your PC)
-
-1. Create a repository on GitHub.
-2. Upload the contents of this project ZIP to the repository (the `.github/workflows/build.yml` file must be included at the repository root).
-3. Open the repository's **Actions** tab.
-4. Select **Build Catss FNF Mod Finder**, click **Run workflow**, and wait for both jobs to finish.
-5. Open the completed workflow run and download the two artifacts:
-   - `Catss-FNF-Mod-Finder-Android-APK`
-   - `Catss-FNF-Mod-Finder-Windows-x64`
-
-The Windows artifact is a ZIP containing the app executable and its required runtime files. Extract the whole ZIP before launching the EXE. The Android artifact is an APK; Android may ask you to allow installation from your browser or file manager.
-
-This workflow builds the current prototype. Live source integrations and real mod downloads are not implemented yet.
+## Cloud build without installing Flutter locally
+Upload the files from this update ZIP into the existing GitHub repository, replacing the previous files. Keep the repository layout exactly as shown in the ZIP, including `.github/workflows/main.yml`. The workflow runs on pushes to `main` and can also be started manually from Actions. It analyzes the code, then builds an Android APK and Windows x64 ZIP.
